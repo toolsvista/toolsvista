@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toolsvista — Free Online Tools for Everyone</title>
+  <meta name="description" content="Use free, fast and easy online tools for text, calculations, conversions and developer tasks. No sign-up required.">
+  <meta name="keywords" content="free online tools, word counter, text converter, percentage calculator, JSON formatter, unit converter">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Toolsvista — Free Online Tools">
+  <meta property="og:description" content="Simple, useful online tools in one place.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#102a56">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#102a56;--blue:#246bdb;--gold:#eabf52;--ink:#17243a;--muted:#65738a;--line:#e7edf5;--bg:#f6f8fc}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    header{background:linear-gradient(120deg,#102a56,#174b91);color:#fff;padding:22px max(5%,calc((100% - 1160px)/2));}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:24px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--gold)}
+    nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#eaf1ff;text-decoration:none;font-size:14px;font-weight:600}
+    .hero{max-width:1160px;margin:0 auto;padding:68px 22px 58px;text-align:center}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.12;margin:0 0 16px}.hero p{color:#d9e6fb;font-size:17px;line-height:1.7;margin:0 auto 26px;max-width:650px}
+    .search{max-width:620px;margin:auto;display:flex;background:#fff;border-radius:12px;padding:6px;box-shadow:0 12px 30px #071d3b33}.search input{flex:1;min-width:0;border:0;outline:0;padding:13px 14px;font:inherit}.search button,.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:12px 19px;font-weight:700;cursor:pointer}
+    main{max-width:1160px;margin:0 auto;padding:38px 22px 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 20px}.section-head h2{margin:0;font-size:26px;color:var(--navy)}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:21px;box-shadow:0 5px 18px #17345b08;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17345b12}.icon{width:42px;height:42px;border-radius:11px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-size:21px;margin-bottom:14px}.card h3{margin:0 0 7px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.card button{margin-top:16px;background:#eef4ff;color:var(--blue);border:0;border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}
+    .workspace{display:none;margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 28px #17345b0c}.workspace.active{display:block}.workspace h2{margin:0 0 8px;color:var(--navy)}.workspace p{color:var(--muted);font-size:14px}.workspace textarea,.workspace input,.workspace select{width:100%;padding:12px;border:1px solid #d8e1ed;border-radius:9px;font:inherit;margin:8px 0 12px}.workspace textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap}.result{background:#f2f6fc;padding:13px;border-radius:9px;min-height:44px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}.secondary{background:#eaf0f8;color:var(--navy)}
+    .ad-note{margin:28px 0;background:#fff;border:1px dashed #cbd5e3;color:#8793a5;text-align:center;padding:20px;border-radius:10px;font-size:12px}
+    .info{margin-top:45px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}.info h2{color:var(--navy);margin-top:0}.info p{color:var(--muted);line-height:1.8;font-size:14px}
+    footer{background:#0c2041;color:#dce7f8;padding:30px 22px;text-align:center;font-size:13px}footer a{color:#fff;text-decoration:none;margin:0 8px}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:48px}}
+    @media(max-width:540px){.grid{grid-template-columns:1fr}.section-head{display:block}.search button{padding:10px 12px}.workspace{padding:17px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">TOOLS<span>VISTA</span></div>
+    <nav><a href="#home">Home</a><a href="#tools">All Tools</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+  <section class="hero" id="home">
+    <h1>Free Online Tools for Everyone</h1>
+    <p>Simple, fast and useful tools for everyday tasks. Get things done in your browser — no account required.</p>
+    <div class="search"><input id="searchInput" type="search" placeholder="Search a tool..." aria-label="Search tools"><button onclick="filterTools()">Search</button></div>
+  </section>
+</header>
+<main>
+  <div class="section-head" id="tools"><div><h2>Explore Our Tools</h2><p>Choose a tool and start using it instantly.</p></div></div>
+  <div class="grid" id="toolGrid">
+    <article class="card" data-name="word counter text"><div class="icon">文</div><h3>Word Counter</h3><p>Count words, characters and sentences in your text.</p><button onclick="openTool('word')">Use Tool →</button></article>
+    <article class="card" data-name="case converter uppercase lowercase title"><div class="icon">Aa</div><h3>Case Converter</h3><p>Convert text to uppercase, lowercase or title case.</p><button onclick="openTool('case')">Use Tool →</button></article>
+    <article class="card" data-name="remove extra spaces text cleaner"><div class="icon">≋</div><h3>Remove Extra Spaces</h3><p>Clean up repeated spaces and blank lines in text.</p><button onclick="openTool('spaces')">Use Tool →</button></article>
+    <article class="card" data-name="percentage calculator math"><div class="icon">%</div><h3>Percentage Calculator</h3><p>Calculate a percentage of any number quickly.</p><button onclick="openTool('percentage')">Use Tool →</button></article>
+    <article class="card" data-name="age calculator date"><div class="icon">▦</div><h3>Age Calculator</h3><p>Calculate the time between a birth date and today.</p><button onclick="openTool('age')">Use Tool →</button></article>
+    <article class="card" data-name="json formatter developer"><div class="icon">{ }</div><h3>JSON Formatter</h3><p>Format and validate JSON data in your browser.</p><button onclick="openTool('json')">Use Tool →</button></article>
+    <article class="card" data-name="url encoder decoder developer"><div class="icon">↗</div><h3>URL Encoder / Decoder</h3><p>Encode or decode text for use in URLs.</p><button onclick="openTool('url')">Use Tool →</button></article>
+    <article class="card" data-name="length converter cm inches"><div class="icon">↔</div><h3>Length Converter</h3><p>Convert centimetres and inches in either direction.</p><button onclick="openTool('length')">Use Tool →</button></article>
+    <article class="card" data-name="text reverse"><div class="icon">⇄</div><h3>Text Reverser</h3><p>Reverse the order of characters in your text.</p><button onclick="openTool('reverse')">Use Tool →</button></article>
+    <article class="card" data-name="text to slug url seo"><div class="icon">#</div><h3>Text to Slug</h3><p>Create a clean, URL-friendly slug from a title.</p><button onclick="openTool('slug')">Use Tool →</button></article>
+    <article class="card" data-name="character counter text"><div class="icon">Aa</div><h3>Character Counter</h3><p>Count characters with and without spaces.</p><button onclick="openTool('chars')">Use Tool →</button></article>
+    <article class="card" data-name="unit converter kilograms pounds"><div class="icon">⇅</div><h3>Weight Converter</h3><p>Convert kilograms to pounds and pounds to kilograms.</p><button onclick="openTool('weight')">Use Tool →</button></article>
+  </div>
+
+  <section class="workspace" id="workspace" aria-live="polite">
+    <h2 id="toolTitle">Tool</h2><p id="toolDesc"></p>
+    <div id="toolFields"></div>
+    <div class="actions" id="toolActions"></div>
+    <div class="result" id="toolResult">Your result will appear here.</div>
+  </section>
+
+  <div class="ad-note">Advertisement space — ads can be added here after your website is eligible and approved.</div>
+  <section class="info" id="about"><h2>About Toolsvista</h2><p>Toolsvista is designed to make everyday digital tasks easier with simple browser-based utilities. Our goal is to provide clear, accessible and useful tools that work across desktop and mobile devices.</p><h2 id="contact">Contact</h2><p>For questions, feedback or support, please add your business email address here before publishing the website.</p></section>
+</main>
+<footer>© <span id="year"></span> Toolsvista. All rights reserved. <br><br><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+let current='';
+function filterTools(){const q=$('searchInput').value.toLowerCase().trim();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(q)||c.innerText.toLowerCase().includes(q)?'':'none');}
+$('searchInput').addEventListener('input',filterTools);
+$('year').textContent=new Date().getFullYear();
+function field(id,label,type='text',placeholder=''){return `<label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}">`;}
+function textArea(){return '<label for="inputText">Enter your text</label><textarea id="inputText" placeholder="Type or paste your text here..."></textarea>';}
+function button(label,fn,secondary=false){return `<button class="btn ${secondary?'secondary':''}" onclick="${fn}">${label}</button>`;}
+function openTool(name){
+ current=name;$('workspace').classList.add('active');$('toolResult').textContent='Your result will appear here.';
+ const configs={
+ word:['Word Counter','Count words, characters and sentences.',textArea(),button('Count','runTool()')],
+ case:['Case Converter','Choose how you want to change your text.',textArea(),button('UPPERCASE','runTool("upper")')+button('lowercase','runTool("lower")',true)+button('Title Case','runTool("title")',true)],
+ spaces:['Remove Extra Spaces','Remove repeated spaces and unnecessary blank lines.',textArea(),button('Clean Text','runTool()')],
+ percentage:['Percentage Calculator','Find a percentage of a number.',field('a','Percentage (%)','number','e.g. 15')+field('b','Number','number','e.g. 200'),button('Calculate','runTool()')],
+ age:['Age Calculator','Select a date of birth to calculate the age.',field('birth','Date of birth','date'),button('Calculate Age','runTool()')],
+ json:['JSON Formatter','Paste JSON to validate and format it.',textArea(),button('Format JSON','runTool()')],
+ url:['URL Encoder / Decoder','Convert text to or from URL encoding.',textArea(),button('Encode','runTool("encode")')+button('Decode','runTool("decode")',true)],
+ length:['Length Converter','Convert centimetres and inches.',field('a','Value','number','Enter a value')+'<label for="direction">Conversion</label><select id="direction"><option value="cm-in">Centimetres to inches</option><option value="in-cm">Inches to centimetres</option></select>',button('Convert','runTool()')],
+ reverse:['Text Reverser','Reverse the characters in your text.',textArea(),button('Reverse Text','runTool()')],
+ slug:['Text to Slug','Turn a heading into a URL-friendly slug.',textArea(),button('Generate Slug','runTool()')],
+ chars:['Character Counter','Count characters with and without spaces.',textArea(),button('Count Characters','runTool()')],
+ weight:['Weight Converter','Convert kilograms and pounds.',field('a','Value','number','Enter a value')+'<label for="direction">Conversion</label><select id="direction"><option value="kg-lb">Kilograms to pounds</option><option value="lb-kg">Pounds to kilograms</option></select>',button('Convert','runTool()')]
+ };
+ const c=configs[name];$('toolTitle').textContent=c[0];$('toolDesc').textContent=c[1];$('toolFields').innerHTML=c[2];$('toolActions').innerHTML=c[3];$('workspace').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function runTool(mode=''){
+ const val=$('inputText')?.value||'';let out='';
+ try{
+ switch(current){
+ case 'word':out=`Words: ${(val.trim().match(/\S+/g)||[]).length}\nCharacters (with spaces): ${val.length}\nCharacters (without spaces): ${val.replace(/\s/g,'').length}\nSentences: ${(val.match(/[.!?]+(?=\s|$)/g)||[]).length}`;break;
+ case 'case':out=mode==='upper'?val.toUpperCase():mode==='lower'?val.toLowerCase():val.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());break;
+ case 'spaces':out=val.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n\n').trim();break;
+ case 'percentage':{let a=Number($('a').value),b=Number($('b').value);if(!Number.isFinite(a)||!Number.isFinite(b)||$('a').value===''||$('b').value==='')throw Error('Enter valid numbers.');out=`${a}% of ${b} = ${(a/100*b).toLocaleString(undefined,{maximumFractionDigits:6})}`;break;}
+ case 'age':{let d=new Date($('birth').value+'T00:00:00'),now=new Date();if(!$('birth').value||d>now)throw Error('Enter a valid date in the past.');let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}out=`Age: ${y} years, ${m} months and ${day} days.`;break;}
+ case 'json':out=JSON.stringify(JSON.parse(val),null,2);break;
+ case 'url':out=mode==='encode'?encodeURIComponent(val):decodeURIComponent(val);break;
+ case 'length':{let n=Number($('a').value);if($('a').value===''||!Number.isFinite(n))throw Error('Enter a valid number.');out=$('direction').value==='cm-in'?`${n} cm = ${(n/2.54).toFixed(4)} inches`:`${n} inches = ${(n*2.54).toFixed(4)} cm`;break;}
+ case 'reverse':out=Array.from(val).reverse().join('');break;
+ case 'slug':out=val.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');break;
+ case 'chars':out=`Characters (with spaces): ${val.length}\nCharacters (without spaces): ${val.replace(/\s/g,'').length}`;break;
+ case 'weight':{let n=Number($('a').value);if($('a').value===''||!Number.isFinite(n))throw Error('Enter a valid number.');out=$('direction').value==='kg-lb'?`${n} kg = ${(n*2.2046226218).toFixed(4)} lb`:`${n} lb = ${(n/2.2046226218).toFixed(4)} kg`;break;}
+ }
+ $('toolResult').textContent=out;
+ }catch(e){$('toolResult').textContent='Please check your input. '+e.message;}
+}
+</script>
+</body>
+</html>
