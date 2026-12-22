@@ -28,11 +28,12 @@ main{max-width:1180px;margin:auto;padding:36px 20px 65px}h2{color:var(--n)}.filt
 .preview{max-width:100%;max-height:340px;display:block;margin:14px 0;border-radius:8px}.ad{margin:28px 0;padding:20px;border:1px dashed #cbd5e3;text-align:center;color:#8995a7;background:white;border-radius:9px;font-size:12px}.info{display:block}footer{background:#0b1f40;color:#dce7f8;text-align:center;padding:28px;font-size:13px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.grid{grid-template-columns:1fr}.search{flex-direction:column;gap:5px}}
 </style>
+<meta property="og:site_name" content="Toolsvista">
 </head>
 <body>
 <header><div class="top"><div class="brand">TOOLS<span>VISTA</span></div><nav><a href="#home">Home</a><a href="#tools">All Tools</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
 <div class="hero" id="home"><h1>Everyday Tools.<br>One Simple Place.</h1><p>Free online tools for text, calculations, images, SEO and developers. Simple, fast and accessible.</p><div class="search"><input id="q" placeholder="Search tools..." oninput="filterTools()"><button onclick="filterTools()">Search</button></div></div></header>
-<main><section id="tools"><h2>Explore 51 Free Tools</h2><p style="color:#65748b">Choose a category or search for the tool you need.</p><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+<main><section id="tools"><h2>Explore 51 Free Online Tools</h2><p style="color:#65748b">Choose a category or search for a tool. Open any tool on its own page with a direct link.</p><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
 <section class="panel" id="panel"><h2 id="title"></h2><p id="desc"></p><div id="fields"></div><div class="actions"><button class="primary" onclick="runTool()">Run Tool</button><button class="secondary" onclick="clearTool()">Clear</button><button class="secondary" id="copyBtn" onclick="copyResult()">Copy Result</button></div><div class="result" id="result" aria-live="polite">Your result will appear here.</div><div id="downloadArea"></div></section>
 <div class="ad">Advertisement placement — placeholder only; no live ads are displayed.</div>
 <section class="info" id="about"><h2>About Toolsvista</h2><p>Toolsvista provides practical browser-based utilities for everyday text, calculation, image, developer, SEO and conversion tasks. Most tools process information locally in your browser.</p><h2 id="contact">Contact</h2><p>For support or feedback, please check this page for contact information and future updates.</p><p>Calculators provide estimates for general information and should not replace qualified professional advice.</p></section></main>
@@ -50,7 +51,7 @@ const defs = [
 const cats=["All","Text","Calculator","Image","Developer","SEO","Converter"];let active=-1,selectedFile=null,processedBlob=null,qrInstance=null;
 const $=id=>document.getElementById(id);$("year").textContent=new Date().getFullYear();
 $("filters").innerHTML=cats.map((c,i)=>`<button class="filter ${i===0?'active':''}" onclick="setCat('${c}',this)">${c==='All'?'All tools':c}</button>`).join("");
-$("grid").innerHTML=defs.map((t,i)=>`<button class="card" data-i="${i}" data-cat="${t[1]}" onclick="openTool(${i})"><span class="ico">${["✦","↔","▦","⌘"][i%4]}</span><b>${t[0]}</b><small>${t[2]}</small><em>Open tool →</em></button>`).join("");
+$("grid").innerHTML=defs.map((t,i)=>`<button class="card" data-i="${i}" data-cat="${t[1]}" onclick="location.href='tools/${slug(t[0])}.html'"><span class="ico">${["✦","↔","▦","⌘"][i%4]}</span><b>${t[0]}</b><small>${t[2]}</small><em>Open tool →</em></button>`).join("");
 function setCat(c,b){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filterTools(c)}
 function filterTools(forceCat){let c=forceCat||document.querySelector(".filter.active")?.textContent||"All tools",q=$("q").value.toLowerCase();document.querySelectorAll(".card").forEach(el=>{let t=defs[+el.dataset.i];el.style.display=(c==="All tools"||c==="All"||t[1]===c)&&(!q||(t[0]+" "+t[2]).toLowerCase().includes(q))?"flex":"none"})}
 function inp(id,label,type="text",ph="",extra=""){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${ph}" ${extra}></div>`}
