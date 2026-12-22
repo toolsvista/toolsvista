@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Toolsvista — Free Online Tools</title>
-<meta name="description" content="Free online text, calculator, image, developer, SEO and conversion tools. Fast, simple and private browser-based utilities.">
+<meta name="description" content="Use 51 free online tools for text, calculations, image conversion, developer tasks, SEO and unit conversion. Simple browser-based utilities from Toolsvista.">
+<link rel="canonical" href="https://toolsvista.github.io/toolsvista/">
+<meta property="og:title" content="Toolsvista — 51 Free Online Tools">
+<meta property="og:description" content="Free browser-based tools for text, calculations, images, developers, SEO and conversions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolsvista.github.io/toolsvista/">
 <meta name="robots" content="index,follow"><meta name="theme-color" content="#102a56">
 <style>
 :root{--n:#102a56;--b:#246bdb;--g:#eabf52;--ink:#18263d;--muted:#65748b;--line:#e4eaf3;--bg:#f5f7fb}
@@ -30,7 +35,7 @@ main{max-width:1180px;margin:auto;padding:36px 20px 65px}h2{color:var(--n)}.filt
 <main><section id="tools"><h2>Explore 51 Free Tools</h2><p style="color:#65748b">Choose a category or search for the tool you need.</p><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
 <section class="panel" id="panel"><h2 id="title"></h2><p id="desc"></p><div id="fields"></div><div class="actions"><button class="primary" onclick="runTool()">Run Tool</button><button class="secondary" onclick="clearTool()">Clear</button><button class="secondary" id="copyBtn" onclick="copyResult()">Copy Result</button></div><div class="result" id="result" aria-live="polite">Your result will appear here.</div><div id="downloadArea"></div></section>
 <div class="ad">Advertisement placement — placeholder only; no live ads are displayed.</div>
-<section class="info" id="about"><h2>About Toolsvista</h2><p>Toolsvista provides practical browser-based utilities for everyday text, calculation, image, developer, SEO and conversion tasks. Most tools process information locally in your browser.</p><h2 id="contact">Contact</h2><p>For support, please add your verified support email address here.</p><p>Calculators provide estimates for general information and should not replace qualified professional advice.</p></section></main>
+<section class="info" id="about"><h2>About Toolsvista</h2><p>Toolsvista provides practical browser-based utilities for everyday text, calculation, image, developer, SEO and conversion tasks. Most tools process information locally in your browser.</p><h2 id="contact">Contact</h2><p>For support or feedback, please check this page for contact information and future updates.</p><p>Calculators provide estimates for general information and should not replace qualified professional advice.</p></section></main>
 <footer>© <span id="year"></span> Toolsvista. All rights reserved.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -72,6 +77,7 @@ if(i===42)f=inp("a","Page title")+ta("b","Meta description")+inp("c","Canonical 
 if(i===43)f=inp("a","Sitemap URL (optional)","url","https://example.com/sitemap.xml");
 if(i===44)f=inp("a","Canonical URL","url","https://example.com/page");
 if(i===45)f=ta("data","Paste your content")+inp("keyword","Keyword to check");
+if(i===33)f=ta("data","Enter URL text to encode or decode")+`<div class="field"><label for="mode">Action</label><select id="mode"><option value="encode">Encode URL text</option><option value="decode">Decode URL text</option></select></div>`;
 if(i===36)f=ta("data","Text to encode or Base64 to decode")+`<div class="field"><label for="mode">Action</label><select id="mode"><option value="encode">Encode to Base64</option><option value="decode">Decode from Base64</option></select></div>`;
 $("title").textContent=name;$("desc").textContent=defs[i][2];$("fields").innerHTML=f;$("result").textContent="Your result will appear here.";$("downloadArea").innerHTML="";$("panel").classList.add("show");$("panel").scrollIntoView({behavior:"smooth"});if(i>=24&&i<=29)$("file").addEventListener("change",e=>{selectedFile=e.target.files[0]||null})}
 function val(id){return $(id)?.value??""}function getNum(id){let raw=val(id),x=Number(raw);if(raw.trim()===""||!Number.isFinite(x))throw Error("Please enter valid numbers.");return x}
@@ -107,11 +113,11 @@ else if(i===23){a=getNum("a");b=getNum("b")/1200;let months=getNum("c")*12;if(a<
 else if(i>=24&&i<=29){processImage(i);return}
 else if(i===30){let text=val("data"),size=Math.max(100,Math.min(1000,getNum("qrsize")));if(!text.trim())throw Error("Enter text or a URL.");if(typeof QRCode==="undefined")throw Error("QR library did not load. Check your internet connection and reload the page.");$("result").innerHTML="";let box=document.createElement("div");box.id="qrcode";$("result").appendChild(box);new QRCode(box,{text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M});setTimeout(()=>{let canvas=box.querySelector("canvas"),img=box.querySelector("img");let data=canvas?canvas.toDataURL("image/png"):img?.src;if(data){let link=document.createElement("a");link.href=data;link.download="toolsvista-qr.png";link.textContent="Download QR Code";link.className="primary";link.style.cssText="display:inline-block;margin-top:12px;text-decoration:none";$("downloadArea").appendChild(link)}},250);return}
 else if(i===31||i===32){let obj=JSON.parse(s);o=i===31?JSON.stringify(obj,null,2):JSON.stringify(obj)}
-else if(i===33)o=`Encoded:\n${encodeURIComponent(s)}\n\nDecoded:\n${decodeURIComponent(s)}`;
+else if(i===33){let mode=val("mode");if(mode==="encode")o=encodeURIComponent(s);else{try{o=decodeURIComponent(s)}catch(e){throw Error("The text contains an invalid encoded URL sequence.")}}}
 else if(i===34)o=esc(s);
 else if(i===35){let d=document.createElement("textarea");d.innerHTML=s;o=d.value}
 else if(i===36){if(val("mode")==="encode")o=btoa(unescape(encodeURIComponent(s)));else{try{o=decodeURIComponent(escape(atob(s.trim())))}catch(e){throw Error("Invalid Base64 input or unsupported binary data.")}}}
-else if(i===37){let c=Math.max(1,Math.min(100,getNum("count")));if(!Number.isInteger(c))throw Error("Enter a whole number.");o=Array.from({length:c},()=>crypto.randomUUID()).join("\n")}
+else if(i===37){let c=getNum("count");if(!Number.isInteger(c)||c<1||c>100)throw Error("Enter a whole number from 1 to 100.");const makeId=()=>crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,ch=>{let r=Math.random()*16|0;return(ch==="x"?r:(r&3|8)).toString(16)});o=Array.from({length:c},makeId).join("\n")}
 else if(i===38){if(!/^[01]+$/.test(s.trim()))throw Error("Enter binary digits only (0 and 1).");o=BigInt("0b"+s.trim()).toString(10)}
 else if(i===39){let x=s.trim();if(!/^\d+$/.test(x))throw Error("Enter a non-negative whole number.");o=BigInt(x).toString(2)}
 else if(i===40){let h=s.trim().replace("#","");if(!/^(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(h))throw Error("Enter a 3- or 6-digit HEX color.");if(h.length===3)h=h.split("").map(c=>c+c).join("");o=`HEX: #${h.toUpperCase()}\nRGB: rgb(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)})`}
@@ -128,8 +134,8 @@ $("result").textContent=o;$("downloadArea").innerHTML="";processedBlob=null;
 }catch(e){$("result").textContent="Please check your input: "+e.message;$("downloadArea").innerHTML=""}}
 function processImage(i){if(!selectedFile)throw Error("Choose an image first.");if(!selectedFile.type.startsWith("image/"))throw Error("Please select a valid image file.");let url=URL.createObjectURL(selectedFile),img=new Image();img.onload=()=>{try{let w=img.naturalWidth,h=img.naturalHeight,canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),type="image/png",quality=.92;
 if(i===25){w=Math.round(getNum("width"));h=Math.round(getNum("height"));if(w<1||h<1||w>10000||h>10000)throw Error("Width and height must be between 1 and 10000 pixels.")}
-if(i===28){let deg=getNum("angle"),rad=deg*Math.PI/180;if(!Number.isFinite(deg))throw Error("Invalid rotation.");let swap=Math.abs(deg%180)===90;canvas.width=swap?h:w;canvas.height=swap?w:h;ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rad);ctx.drawImage(img,-w/2,-h/2);return finish(canvas,"image/png","rotated-image.png")}
-canvas.width=w;canvas.height=h;if(i===27){ctx.filter="grayscale(1)"}if(i===26){let q=getNum("quality");if(q<1||q>100)throw Error("Quality must be between 1 and 100.");quality=q/100;type="image/jpeg"}if(i===24)type="image/png";if(i===29){$("result").textContent="Converting image to Base64...";canvas.getContext("2d").drawImage(img,0,0,w,h);let data=canvas.toDataURL(selectedFile.type||"image/png");$("result").textContent=data;$("downloadArea").innerHTML="";return}ctx.drawImage(img,0,0,w,h);finish(canvas,type,i===24?"converted-image.png":i===25?"resized-image.png":i===26?"compressed-image.jpg":"grayscale-image.png")
+if(i===28){let deg=getNum("angle"),rad=deg*Math.PI/180;if(!Number.isFinite(deg))throw Error("Invalid rotation.");let c=Math.abs(Math.cos(rad)),sn=Math.abs(Math.sin(rad));canvas.width=Math.max(1,Math.ceil(w*c+h*sn));canvas.height=Math.max(1,Math.ceil(w*sn+h*c));ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rad);ctx.drawImage(img,-w/2,-h/2);return finish(canvas,"image/png","rotated-image.png")}
+canvas.width=w;canvas.height=h;if(i===27){ctx.filter="grayscale(1)"}if(i===26){let q=getNum("quality");if(q<1||q>100)throw Error("Quality must be between 1 and 100.");quality=q/100;type="image/jpeg";ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h)}if(i===24)type="image/png";if(i===29){$("result").textContent="Converting image to Base64...";ctx.drawImage(img,0,0,w,h);let data=canvas.toDataURL("image/png");$("result").textContent=data;$("downloadArea").innerHTML="";return}ctx.drawImage(img,0,0,w,h);finish(canvas,type,i===24?"converted-image.png":i===25?"resized-image.png":i===26?"compressed-image.jpg":"grayscale-image.png")
 }catch(e){$("result").textContent="Image error: "+e.message}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{$("result").textContent="Could not read this image file.";URL.revokeObjectURL(url)};img.src=url;
 function finish(canvas,type,name){canvas.toBlob(blob=>{if(!blob){$("result").textContent="Could not process image.";return}showDownload(blob,name);$("result").textContent=`Image processed successfully.\nOriginal: ${selectedFile.name}\nOutput dimensions: ${canvas.width} × ${canvas.height}\nOutput size: ${(blob.size/1024).toFixed(1)} KB`},type,i===26?quality:undefined)}}
 function clearTool(){if(active>=24&&active<=29)selectedFile=null;$("fields").querySelectorAll("input,textarea,select").forEach(x=>{if(x.type==="file")x.value="";else if(x.tagName==="SELECT")x.selectedIndex=0;else x.value=""});$("result").textContent="Your result will appear here.";$("downloadArea").innerHTML=""}
