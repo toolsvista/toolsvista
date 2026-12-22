@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toolsvista-site.zz9979724.workers.dev/sitemap.xml
+Sitemap: https://toolsvista.github.io/toolsvista/sitemap.xml
